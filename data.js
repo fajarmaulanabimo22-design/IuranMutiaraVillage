@@ -1,46 +1,114 @@
 /* kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). */
-/* Data contoh (fiktif). Dipakai saat aplikasi pertama kali dibuka atau setelah "Isi data contoh".
-   Bulan dihitung relatif ke hari ini supaya contoh selalu terasa "bulan berjalan". */
+/* Data awal Paguyuban Warga Mutiara Village. Dipakai saat aplikasi pertama kali dibuka atau setelah "Isi data contoh".
+   Format tiap warga: [nama, blok, nomor rumah]. NIK & HP belum diisi (lengkapi lewat tombol + Warga / ketuk nama). */
 window.DATA_CONTOH = function () {
-  var kini = new Date();
-  function bln(geser) { var d = new Date(kini.getFullYear(), kini.getMonth() + geser, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
-  function tgl(b, h) { return b + '-' + String(h).padStart(2, '0'); }
-  function pad2(x) { return String(x).padStart(2, '0'); }
-  var nama = [
-    ['Budi Santoso', 'A', '01', '081234567801'], ['Siti Rahmawati', 'A', '02', '081234567802'],
-    ['Agus Wibowo', 'A', '03', '081234567803'], ['Dewi Lestari', 'A', '04', '081234567804'],
-    ['Hendra Gunawan', 'A', '05', '081234567805'], ['Rina Marlina', 'A', '06', '081234567806'],
-    ['Yusuf Hidayat', 'A', '07', '081234567807'], ['Fitri Handayani', 'A', '08', '081234567808'],
-    ['Joko Prasetyo', 'A', '09', ''], ['Nur Aisyah', 'B', '01', '081234567810'],
-    ['Teguh Saputra', 'B', '02', '081234567811'], ['Wulan Sari', 'B', '03', '081234567812'],
-    ['Bambang Irawan', 'B', '04', '081234567813'], ['Maya Puspita', 'B', '05', '081234567814'],
-    ['Dodi Kurniawan', 'B', '06', '081234567815'], ['Lilis Suryani', 'B', '07', '081234567816'],
-    ['Rudi Hartono', 'B', '08', '081234567817'], ['Ani Wijayanti', 'B', '09', '081234567818']
+  var daftar = [
+    ["Erawati Astutik", "A", "01"],
+    ["Kantor", "A", "02"],
+    ["Masda Putri A", "A", "03"],
+    ["Dwi Febri Indriyani", "A", "05"],
+    ["Dian Meiria Nurhayati", "A", "06"],
+    ["Jefferson Evans", "A", "07"],
+    ["Firidi Oktavilun Rochman", "A", "08"],
+    ["Muh. Iqbal Fauzi", "B", "01"],
+    ["Agus Mei Susanto", "B", "05"],
+    ["Jenny S", "B", "06"],
+    ["M Dandi Sukmana", "B", "07"],
+    ["Rinda Wulandari", "B", "08"],
+    ["Atika Anuranie", "B", "09"],
+    ["Dian Permatasari", "B", "10"],
+    ["Widia Oktarizki", "B", "11"],
+    ["Dian Permatasari", "B", "12"],
+    ["Ambarwati Puspa Renaningtyas", "C", "01"],
+    ["Irwan Kurniawan", "C", "02"],
+    ["Fadlur Rahman", "C", "03"],
+    ["Restya Bleszinsky", "C", "04"],
+    ["Mughits Nabil", "C", "07"],
+    ["Alfiyah", "C", "08"],
+    ["Mochammad Sofiyan", "C", "09"],
+    ["Synthia Rizkatama", "C", "10"],
+    ["Marina Rosa Setyani", "C", "15"],
+    ["Badrus Syamsi", "D", "01"],
+    ["Ahdiat", "D", "02"],
+    ["Fajar Maulana", "D", "03"],
+    ["Nonik Safitri", "D", "04"],
+    ["Nabila R", "D", "05"],
+    ["Salima Febriani", "D", "07"],
+    ["Fikky Aulia", "D", "09"],
+    ["Hary Rachmad", "D", "12"],
+    ["Abduh Fawwaz", "D", "14"],
+    ["Dwi Ratna", "D", "16"],
+    ["Adnan Habibie", "D", "17"],
+    ["Harum A", "D", "18"],
+    ["M. Iqbal", "D", "19"],
+    ["Harum A", "D", "20"],
+    ["Sri Wigati", "D", "21"],
+    ["Yulina Fadilah", "D", "22"],
+    ["Maulana Eka", "D", "23"],
+    ["Adhitya Galih", "E", "01"],
+    ["Mahfud", "E", "03"],
+    ["Hany Maghfiroh", "E", "06"],
+    ["M Nur Abdillah", "E", "08"],
+    ["Desi Putri", "E", "09"],
+    ["Nurdini Amilia", "E", "10"],
+    ["Denvie Rosita", "E", "11"],
+    ["Sugiyanto", "F", "01"],
+    ["Puteri AP", "F", "02"],
+    ["Zainullah", "F", "03"],
+    ["Ayu Tri", "F", "04"],
+    ["Reza Hilmy", "F", "05"],
+    ["Komarus Zeman", "F", "06"],
+    ["Bayu S", "F", "07"],
+    ["Febrilia Wahyu", "F", "08"],
+    ["Siti Nur Manzila", "F", "09"],
+    ["M Alfian", "F", "10"],
+    ["Dwi Indrawati", "F", "11"],
+    ["Desnita Panjaitan", "F", "12"],
+    ["Marina Rosa", "F", "15"],
+    ["Pratiwi Dwi W", "F", "16"]
   ];
-  var warga = nama.map(function (n, i) { return { id: 'w' + (i + 1), nama: n[0], nik: '357501' + pad2(1 + i % 28) + pad2(1 + i % 12) + (70 + i % 30) + ('000' + (i + 1)).slice(-4), blok: n[1], no: n[2], hp: n[3] }; });
-  var iuran = 50000;
-  var b2 = bln(-2), b1 = bln(-1), b0 = bln(0);
-  var bayar = {}; bayar[b2] = {}; bayar[b1] = {}; bayar[b0] = {};
-  var kas = [], n = 0;
-  function masuk(b, w, h) { bayar[b][w.id] = tgl(b, h); kas.push({ id: 'k' + (++n), tgl: tgl(b, h), jenis: 'masuk', ket: 'Iuran ' + w.nama, jumlah: iuran, ref: b + ':' + w.id }); }
-  warga.forEach(function (w, i) {
-    masuk(b2, w, 2 + (i % 8));
-    if (i !== 8 && i !== 14) masuk(b1, w, 1 + (i % 9));
-    if ([0, 1, 3, 4, 6, 9, 10, 12, 13, 16, 17].indexOf(i) >= 0) masuk(b0, w, 1 + (i % 6));
-  });
-  kas.unshift({ id: 'k0', tgl: tgl(b2, 1), jenis: 'masuk', ket: 'Saldo awal dari pengurus lama', jumlah: 1250000 });
-  kas.push(
-    { id: 'kx1', tgl: tgl(b2, 12), jenis: 'keluar', ket: 'Honor petugas sampah', jumlah: 300000 },
-    { id: 'kx2', tgl: tgl(b2, 20), jenis: 'keluar', ket: 'Lampu jalan blok B (2 buah)', jumlah: 170000 },
-    { id: 'kx3', tgl: tgl(b1, 12), jenis: 'keluar', ket: 'Honor petugas sampah', jumlah: 300000 },
-    { id: 'kx4', tgl: tgl(b1, 17), jenis: 'masuk', ket: 'Sumbangan acara 17-an (sisa)', jumlah: 215000 },
-    { id: 'kx5', tgl: tgl(b1, 25), jenis: 'keluar', ket: 'Kerja bakti: konsumsi', jumlah: 185000 },
-    { id: 'kx6', tgl: tgl(b0, 5), jenis: 'keluar', ket: 'Honor petugas sampah', jumlah: 300000 },
-    { id: 'kx7', tgl: tgl(b0, 6), jenis: 'keluar', ket: 'Cat pos ronda', jumlah: 142000 }
-  );
+  var warga = daftar.map(function (n, i) { return { id: 'w' + (i + 1), nama: n[0], nik: '', blok: n[1], no: n[2], hp: '' }; });
+  /* Riwayat kas Juli–November 2026 dari rekapan bendahara. Tanggal hanya perkiraan (tanggal 1 tiap bulan), kecuali yang tertulis 14 Agustus. */
+  var kas = [
+    {"id": "k1", "tgl": "2026-07-01", "jenis": "masuk", "ket": "Iuran Juli", "jumlah": 3290000},
+    {"id": "k2", "tgl": "2026-07-01", "jenis": "masuk", "ket": "Tambahan Juni", "jumlah": 178000},
+    {"id": "k3", "tgl": "2026-07-01", "jenis": "keluar", "ket": "Kresek sampah", "jumlah": 110000},
+    {"id": "k4", "tgl": "2026-07-01", "jenis": "keluar", "ket": "Kresek sampah", "jumlah": 50000},
+    {"id": "k5", "tgl": "2026-08-01", "jenis": "masuk", "ket": "Iuran Agustus", "jumlah": 5000000},
+    {"id": "k6", "tgl": "2026-08-01", "jenis": "keluar", "ket": "Stempel", "jumlah": 100000},
+    {"id": "k7", "tgl": "2026-08-01", "jenis": "masuk", "ket": "Donasi Pak Adi", "jumlah": 500000},
+    {"id": "k8", "tgl": "2026-08-01", "jenis": "keluar", "ket": "Gaji Ferdi", "jumlah": 1670000},
+    {"id": "k9", "tgl": "2026-08-01", "jenis": "keluar", "ket": "Hadiah + perlengkapan lomba", "jumlah": 800000},
+    {"id": "k10", "tgl": "2026-08-01", "jenis": "keluar", "ket": "Stiker sampah", "jumlah": 120800},
+    {"id": "k11", "tgl": "2026-08-01", "jenis": "masuk", "ket": "Tambahan kas", "jumlah": 695000},
+    {"id": "k12", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Gaji Ferdi", "jumlah": 462000},
+    {"id": "k13", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Lampu + perbaikan pos", "jumlah": 122500},
+    {"id": "k14", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Senter security", "jumlah": 108800},
+    {"id": "k15", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Lampu parkir", "jumlah": 72500},
+    {"id": "k16", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Gaji Firman", "jumlah": 1100000},
+    {"id": "k17", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Gaji Septian", "jumlah": 570000},
+    {"id": "k18", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Sampah", "jumlah": 700000},
+    {"id": "k19", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Admin rekening", "jumlah": 10000},
+    {"id": "k20", "tgl": "2026-08-14", "jenis": "keluar", "ket": "Air mineral kardus", "jumlah": 27000},
+    {"id": "k21", "tgl": "2026-08-14", "jenis": "masuk", "ket": "Petty cash", "jumlah": 280000},
+    {"id": "k22", "tgl": "2026-09-01", "jenis": "masuk", "ket": "Iuran September", "jumlah": 3950000},
+    {"id": "k23", "tgl": "2026-09-01", "jenis": "keluar", "ket": "Kopi", "jumlah": 18500},
+    {"id": "k24", "tgl": "2026-09-01", "jenis": "keluar", "ket": "Admin rekening", "jumlah": 10000},
+    {"id": "k25", "tgl": "2026-09-01", "jenis": "keluar", "ket": "Gaji Firman", "jumlah": 1100000},
+    {"id": "k26", "tgl": "2026-09-01", "jenis": "keluar", "ket": "Gaji Septian", "jumlah": 1100000},
+    {"id": "k27", "tgl": "2026-09-01", "jenis": "keluar", "ket": "Sampah", "jumlah": 700000},
+    {"id": "k28", "tgl": "2026-10-01", "jenis": "masuk", "ket": "Iuran Oktober", "jumlah": 3920000},
+    {"id": "k29", "tgl": "2026-10-01", "jenis": "keluar", "ket": "Gaji Firman", "jumlah": 1100000},
+    {"id": "k30", "tgl": "2026-10-01", "jenis": "keluar", "ket": "Gaji Septian", "jumlah": 1100000},
+    {"id": "k31", "tgl": "2026-10-01", "jenis": "keluar", "ket": "Sampah", "jumlah": 700000},
+    {"id": "k32", "tgl": "2026-11-01", "jenis": "masuk", "ket": "Iuran November", "jumlah": 3170000},
+    {"id": "k33", "tgl": "2026-11-01", "jenis": "keluar", "ket": "Baterai", "jumlah": 16000},
+    {"id": "k34", "tgl": "2026-11-01", "jenis": "keluar", "ket": "Kopi", "jumlah": 75200},
+    {"id": "k35", "tgl": "2026-11-01", "jenis": "keluar", "ket": "Admin rekening", "jumlah": 10000}
+  ];
   return {
     versi: 1,
-    pengaturan: { iuran: iuran, batas: 10, bendahara: 'Bu Wulan (Bendahara)', bayarKe: 'tunai ke Bu Wulan (B-03) atau transfer, lalu kirim bukti ke WA ini' },
-    warga: warga, bayar: bayar, kas: kas
+    pengaturan: { iuran: 70000, batas: 10, bendahara: 'Bendahara Paguyuban', bayarKe: 'transfer atau tunai ke bendahara, lalu kirim bukti ke WA ini' },
+    warga: warga, bayar: {}, kas: kas
   };
 };

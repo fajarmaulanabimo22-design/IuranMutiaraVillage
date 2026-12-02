@@ -45,7 +45,7 @@ var KONFIG = {
   var D;
   function muat() {
     try { D = JSON.parse(localStorage.getItem(KUNCI) || 'null'); } catch (e) { D = null; }
-    if (!D || !Array.isArray(D.warga)) D = window.DATA_CONTOH();
+    if (!D || !Array.isArray(D.warga) || (!D.warga.length && !(D.kas || []).length)) D = window.DATA_CONTOH(); /* data tersimpan kosong total: pakai data awal */
     migrasi(D);
   }
   // Tambah field baru di sini supaya data lama tetap terbaca.
